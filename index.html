@@ -2,110 +2,271 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#000000">
-<meta name="description" content="Hush: private chat, stories, games and a camera with lenses. Free for Android.">
-<title>Hush</title>
-<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07070c">
+<title>Hush — say it softly</title>
+<meta name="description" content="Hush is a private chat app for you and your people. Stories, music notes, calls, games and widgets, with no noise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --a: #8B7CFF; --b: #FF6B9E; --muted: #9a9aa5; --card: #121214; --line: #232328; }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: #000; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .glow { position: absolute; left: 50%; top: -40px; width: 760px; max-width: 120vw; height: 420px; transform: translateX(-50%); background: radial-gradient(closest-side, #8B7CFF44, #FF6B9E1a 55%, transparent 75%); pointer-events: none; }
-  .wrap { position: relative; max-width: 880px; margin: 0 auto; padding: 0 22px 48px; }
-  nav { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
-  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
-  nav .brand img { width: 30px; height: 30px; border-radius: 9px; }
-  nav a.small { color: #cfcfd8; text-decoration: none; font-size: 14px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 50px; background: #ffffff0a; }
-  .hero { position: relative; text-align: center; padding: 34px 0 10px; }
-  .icon { width: 108px; height: 108px; border-radius: 30px; box-shadow: 0 14px 50px #8B7CFF66, 0 0 0 1px #ffffff22; }
-  h1 { margin: 22px 0 0; font-size: clamp(34px, 7vw, 54px); line-height: 1.1; letter-spacing: -.02em; }
-  h1 span { background: linear-gradient(90deg, var(--a), var(--b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .sub { color: var(--muted); max-width: 460px; margin: 14px auto 28px; line-height: 1.55; font-size: 16px; }
-  .btn { display: inline-block; min-width: 260px; padding: 16px 28px; border-radius: 50px; background: linear-gradient(90deg, var(--a), var(--b)); font-weight: 700; text-decoration: none; color: #fff; box-shadow: 0 10px 34px #8B7CFF55; }
-  .btn.off { opacity: .45; pointer-events: none; }
-  .v { color: #6f6f7a; font-size: 12px; margin-top: 12px; min-height: 16px; }
-  h2 { font-size: 22px; margin: 52px 0 16px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-  .card { padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
-  .card .ic { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; background: linear-gradient(135deg, #8B7CFF33, #FF6B9E33); border: 1px solid #ffffff14; }
-  .card .ic svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .card b { display: block; margin-bottom: 6px; font-size: 15px; }
-  .card p { margin: 0; color: #b9b9c4; font-size: 13.5px; line-height: 1.55; }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
-  .card ul { margin: 0; padding-left: 18px; }
-  .card li { color: #c9c9d0; font-size: 14px; line-height: 1.75; }
-  .card h3 { margin: 0 0 10px; font-size: 16px; }
-  footer { position: relative; text-align: center; color: #5d5d68; font-size: 12px; padding: 40px 0 10px; }
+:root{--bg:#07070c;--s:#101018;--s2:#171722;--line:#25253a;--tx:#f2f2fa;--mu:#8b8ba3;--a:#7c5cff;--b:#b056ff;--hot:#ff5cc8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--tx);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+/* glow that follows the pointer */
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;
+  background:radial-gradient(circle,rgba(124,92,255,.18),transparent 65%);transform:translate(-50%,-50%);transition:opacity .3s}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 20%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 0%,transparent 70%);opacity:.25}
+main,header,footer{position:relative;z-index:1}
+/* intro: "!" drops, flips into "i", the stem folds away and the dot becomes the full stop of HUSH. */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;
+  animation:introFail .01s 7s forwards}
+#intro.out{transform:translateY(-100%);transition:transform .9s cubic-bezier(.76,0,.24,1)}
+@keyframes introFail{to{visibility:hidden;pointer-events:none}}
+.iword{display:flex;align-items:flex-end;font-weight:700;font-size:clamp(84px,17vw,190px);line-height:1;letter-spacing:-.04em;text-transform:uppercase;height:1em}
+.il{display:inline-block;max-width:0;opacity:0;overflow:hidden;transform:translateY(.4em);transition:max-width .7s cubic-bezier(.2,.8,.2,1),opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.iword.show .il{max-width:1.1em;opacity:1;transform:none}
+.iword.show .il:nth-child(2){transition-delay:.08s}.iword.show .il:nth-child(3){transition-delay:.16s}.iword.show .il:nth-child(4){transition-delay:.24s}
+.bang{position:relative;width:.2em;height:.86em;margin-left:.04em;transform:translateY(-110vh);will-change:transform}
+.bang .st{position:absolute;left:0;top:0;width:.2em;height:.6em;border-radius:.1em;background:var(--tx);transform-origin:50% 0;transition:transform .6s cubic-bezier(.7,0,.3,1),opacity .6s}
+.bang .dt{position:absolute;left:0;bottom:0;width:.2em;height:.2em;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--hot));box-shadow:0 0 .3em rgba(176,86,255,.7)}
+.bang.drop{animation:bdrop .95s cubic-bezier(.5,0,.8,.6)}
+.bang.landed{transform:none}
+@keyframes bdrop{0%{transform:translateY(-110vh)}60%{transform:translateY(0)}72%{transform:translateY(-.35em)}84%{transform:translateY(0)}92%{transform:translateY(-.08em)}100%{transform:translateY(0)}}
+.bang.flip{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform:rotate(180deg)}
+.bang.done{transition:transform .8s cubic-bezier(.3,1.3,.5,1);transform:rotate(360deg)}
+.bang.done .st{transform:scaleY(0);opacity:0}
+.itag{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:var(--mu);opacity:0;transition:opacity .8s}
+.itag.show{opacity:1}
+body.lock{overflow:hidden}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(7,7,12,.7);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.02em}
+.logo i{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-style:normal;font-size:16px}
+.logo sup{font-size:10px;color:var(--mu);font-weight:400}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--mu);transition:color .2s}nav ul a:hover{color:var(--tx)}
+nav ul a b{color:var(--a);font-weight:500;margin-left:4px}
+.pill{border:1px solid var(--line);padding:10px 16px;border-radius:999px;transition:.25s}
+.pill:hover{border-color:var(--a);background:rgba(124,92,255,.12)}
+/* hero */
+.hero{padding:90px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;color:var(--mu);margin-bottom:26px}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(48px,8vw,104px);line-height:.92;font-weight:700;letter-spacing:-.04em;text-transform:uppercase}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);font-size:18px;line-height:1.6;max-width:520px;margin:28px 0 36px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:999px;font-weight:700;transition:.25s}
+.btn.main{background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 10px 40px -10px var(--a)}
+.btn.main:hover{transform:translateY(-3px);box-shadow:0 16px 50px -8px var(--b)}
+.btn.ghost{border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--tx)}
+.meta{display:flex;gap:26px;margin-top:34px;color:var(--mu)}
+.meta b{color:var(--tx);font-weight:500}
+/* phone */
+.stage{position:relative;display:grid;place-items:center;min-height:560px}
+.ring{position:absolute;width:420px;height:420px;border-radius:50%;border:1px dashed var(--line);animation:spin 40s linear infinite}
+.ring:after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--hot);box-shadow:0 0 18px var(--hot)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{width:270px;height:560px;border-radius:42px;border:1px solid #34344d;background:#0b0b13;padding:10px;position:relative;box-shadow:0 40px 90px -20px rgba(124,92,255,.45);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.screen{height:100%;border-radius:34px;overflow:hidden;position:relative;background:
+  radial-gradient(circle at 20% 15%,rgba(124,92,255,.55),transparent 45%),radial-gradient(circle at 85% 70%,rgba(255,92,200,.35),transparent 50%),#0d0b1a}
+.glassbar{position:absolute;left:0;right:0;background:rgba(15,12,30,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.12);border-style:solid;border-width:0;display:flex;align-items:center;gap:10px;padding:0 14px}
+.glassbar.t{top:0;height:70px;padding-top:18px;border-bottom-width:1px}
+.glassbar.b{bottom:0;height:64px;border-top-width:1px}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--hot));flex:none}
+.glassbar span{font-size:12px;font-weight:700}.glassbar small{display:block;font-size:9px;color:var(--mu);font-weight:400}
+.field{flex:1;height:34px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);padding:0 14px;display:flex;align-items:center;font-size:11px;color:var(--mu)}
+.send{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));flex:none}
+.msgs{position:absolute;top:84px;bottom:76px;left:12px;right:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;font-size:12px}
+.m{max-width:78%;padding:9px 13px;border-radius:18px;line-height:1.35;opacity:0;animation:pop .5s forwards}
+.m.l{background:rgba(255,255,255,.12);border-bottom-left-radius:5px;align-self:flex-start}
+.m.r{background:linear-gradient(135deg,var(--a),var(--b));border-bottom-right-radius:5px;align-self:flex-end}
+.m.call{align-self:center;background:var(--s2);border:1px solid var(--line);border-radius:999px;font-size:10px;padding:7px 12px;color:var(--mu)}
+.m:nth-child(1){animation-delay:.4s}.m:nth-child(2){animation-delay:1.2s}.m:nth-child(3){animation-delay:2s}.m:nth-child(4){animation-delay:2.8s}.m:nth-child(5){animation-delay:3.6s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.chip{position:absolute;z-index:3;padding:10px 14px;border-radius:14px;background:rgba(23,23,34,.85);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:12px;animation:float 5s ease-in-out infinite}
+.chip.c1{left:0;top:16%}.chip.c2{right:0;bottom:18%;animation-delay:1.5s}
+/* ticker */
+.ticker{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:rgba(16,16,24,.6)}
+.ticker div{display:inline-block;animation:slide 34s linear infinite}
+.ticker span{font-size:22px;font-weight:700;letter-spacing:-.01em;margin-right:34px;text-transform:uppercase;color:var(--mu)}
+.ticker span.s{color:var(--a)}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:110px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:46px;gap:20px;flex-wrap:wrap}
+.head h2{font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;max-width:760px}
+.head .mono{color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;background:var(--s);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:250px;display:flex;flex-direction:column;overflow:hidden;transition:.35s}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,0%),rgba(124,92,255,.22),transparent 55%);opacity:0;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#3b3b5c}.card:hover:before{opacity:1}
+.card .n{color:var(--a)}
+.card h3{font-size:26px;letter-spacing:-.02em;margin:18px 0 10px;text-transform:uppercase;position:relative}
+.card p{color:var(--mu);line-height:1.55;font-size:15px;position:relative}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:22px;position:relative}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--mu)}
+.arrow{position:absolute;right:24px;top:24px;font-size:22px;color:var(--mu);transition:.3s}.card:hover .arrow{color:var(--tx);transform:translate(4px,-4px)}
+.card.wide{grid-column:span 2}.card.full{grid-column:1/-1;min-height:200px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.step{padding:36px 30px;background:var(--s);border-right:1px solid var(--line)}.step:last-child{border:0}
+.step .big{font-size:72px;font-weight:700;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,var(--a),transparent);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:24px;text-transform:uppercase;margin:14px 0 8px}.step p{color:var(--mu);line-height:1.55}
+/* download */
+.dl{border:1px solid var(--line);border-radius:30px;padding:60px 40px;text-align:center;position:relative;overflow:hidden;background:
+  radial-gradient(circle at 50% 0%,rgba(124,92,255,.35),transparent 60%),var(--s)}
+.dl h2{font-size:clamp(36px,6vw,80px);letter-spacing:-.04em;text-transform:uppercase;line-height:.95}
+.dl p{color:var(--mu);margin:20px auto 32px;max-width:520px;line-height:1.6}
+.notes{list-style:none;max-width:560px;margin:34px auto 0;text-align:left;display:grid;gap:10px}
+.notes li{color:var(--mu);padding-left:22px;position:relative;font-size:15px;line-height:1.5}
+.notes li:before{content:"✳";position:absolute;left:0;color:var(--a)}
+footer{padding:90px 0 40px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:28px;color:var(--mu);gap:16px;flex-wrap:wrap}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+  nav ul{display:none}.hero{grid-template-columns:1fr;padding-top:50px}.stage{min-height:520px}.grid{grid-template-columns:1fr}.card.wide,.card.full{grid-column:auto}
+  .steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.chip{display:none}.ring{width:340px;height:340px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.m{opacity:1}}
 </style>
 </head>
-<body>
-<div class="glow"></div>
-<div class="wrap">
-  <nav>
-    <div class="brand"><img src="icon.png" alt="">Hush</div>
-    <a class="small" href="#install">How to install</a>
-  </nav>
-
-  <header class="hero">
-    <img class="icon" src="icon.png" alt="Hush">
-    <h1>Chat that feels <span>yours</span></h1>
-    <p class="sub">Private chat, stories, games and a camera with lenses. Made for you, your person and your friends.</p>
-    <a id="dl" class="btn off" href="#">Download for Android</a>
-    <div id="ver" class="v"></div>
-  </header>
-
-  <h2>What's inside</h2>
-  <div class="grid">
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><b>Private chat</b><p>Photos, voice messages and vanish mode that clears itself after viewing, 24 hours or 7 days.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></div><b>Stories and notes</b><p>Share moments and a short note with a song on it.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><b>Camera with lenses</b><p>Face lenses that follow your face, with an HD button for sharper photos.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="4"/><path d="M8 10.5v4M6 12.5h4M16 11.5h.01M18 13.5h.01"/></svg></div><b>Games in chat</b><p>Tic-tac-toe, Rock Paper Scissors and Truth or Dare, played right inside the conversation.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="#fff"/></svg></div><b>Your look</b><p>Colour themes, wallpapers, dark and light mode and a soft glass design.</p></div>
-    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 8v6M14 11h6"/></svg></div><b>Followers</b><p>Public or private account, with follow requests you can accept or decline.</p></div>
-  </div>
-
-  <div class="two" id="install" style="margin-top:52px">
-    <div class="card">
-      <h3>What's new</h3>
-      <ul id="notes"><li>Loading...</li></ul>
-    </div>
-    <div class="card">
-      <h3>How to install</h3>
-      <ul>
-        <li>Download the file</li>
-        <li>Open it and allow "Install unknown apps"</li>
-        <li>Tap Install</li>
-        <li>Needs Android 7 or newer</li>
-      </ul>
-    </div>
-  </div>
-
-  <footer>Hush, made with love</footer>
+<body class="lock">
+<div id="intro" aria-hidden="true">
+  <div class="iword" id="iword"><span class="il">H</span><span class="il">U</span><span class="il">S</span><span class="il">H</span><div class="bang" id="bang"><div class="st"></div><div class="dt"></div></div></div>
+  <div class="itag mono" id="itag">Say it softly</div>
 </div>
+<div id="glow"></div>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>H</i>Hush<sup>®</sup></a>
+  <ul class="mono"><li><a href="#features">Features<b>01</b></a></li><li><a href="#how">How<b>02</b></a></li><li><a href="#new">What's new<b>03</b></a></li><li><a href="#get">Download<b>04</b></a></li></ul>
+  <a class="pill mono" href="#get">Get the app ↗</a>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+  <div>
+    <div class="status mono">Private chat · Native Android · No ads</div>
+    <h1>Say it<br><em>softly.</em></h1>
+    <p class="lead">Hush is a chat app for you and your people. Stories, music notes, calls, games and widgets in one calm place, made with a glass look that does not shout.</p>
+    <div class="cta">
+      <a class="btn main mono" id="dl1" href="#get">Download APK ↗</a>
+      <a class="btn ghost mono" href="#features">See what's inside ↓</a>
+    </div>
+    <div class="meta mono"><span>Version <b id="ver">—</b></span><span>Size <b id="size">—</b></span><span>Android <b>7.0+</b></span></div>
+  </div>
+  <div class="stage">
+    <div class="ring"></div>
+    <div class="chip c1 mono">Now playing · Sahiba</div>
+    <div class="chip c2 mono">Vanish mode on</div>
+    <div class="phone"><div class="screen">
+      <div class="glassbar t"><div class="av"></div><span>Kunal<small>typing...</small></span></div>
+      <div class="msgs">
+        <div class="m l">hey, you up?</div>
+        <div class="m r">always. play that song</div>
+        <div class="m call">Video call · 12:41</div>
+        <div class="m l">sent you a note</div>
+        <div class="m r">saw it. love it</div>
+      </div>
+      <div class="glassbar b"><div class="field">Message...</div><div class="send"></div></div>
+    </div></div>
+  </div>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div id="tk"></div></div>
+
+<main>
+<section id="features"><div class="wrap">
+  <div class="head rv"><h2>Everything in one quiet place.</h2><span class="mono">Features / 06</span></div>
+  <div class="grid">
+    <article class="card wide rv"><span class="arrow">↗</span><span class="n mono">01</span><h3>Chats that feel alive</h3><p>Wallpapers you can swap, glass bars with soft fog behind them, replies, reactions, voice notes, photos, videos and view-once. Vanish mode when a chat should not stay.</p><div class="tags mono"><span>Wallpapers</span><span>Vanish</span><span>View once</span><span>Reactions</span></div></article>
+    <article class="card rv"><span class="arrow">↗</span><span class="n mono">02</span><h3>Voice &amp; video calls</h3><p>Ring even when the app is closed. Missed calls and call history show right in the chat.</p><div class="tags mono"><span>1-to-1</span><span>HD</span></div></article>
+    <article class="card rv"><span class="arrow">↗</span><span class="n mono">03</span><h3>Stories &amp; music notes</h3><p>Share a moment or a song. Pick the exact part of the track people will hear.</p><div class="tags mono"><span>Stories</span><span>Notes</span><span>Music</span></div></article>
+    <article class="card rv"><span class="arrow">↗</span><span class="n mono">04</span><h3>Games together</h3><p>Send a game invite as a card in the chat and play without leaving it.</p><div class="tags mono"><span>In-chat</span><span>Live</span></div></article>
+    <article class="card rv"><span class="arrow">↗</span><span class="n mono">05</span><h3>Home screen widgets</h3><p>Mood, doodle and a friend's note on your home screen. Tap one to draw back.</p><div class="tags mono"><span>Mood</span><span>Doodle</span><span>Note</span></div></article>
+    <article class="card full rv"><span class="arrow">↗</span><span class="n mono">06</span><h3>Find each other fast</h3><p>A QR card with your photo, an invite link anyone can open, groups with @mentions, and 8 colours with light and dark for every mood.</p><div class="tags mono"><span>QR card</span><span>Invite link</span><span>Groups</span><span>Mentions</span><span>Light + Dark</span></div></article>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="head rv"><h2>Three taps to your person.</h2><span class="mono">How it works / 03</span></div>
+  <div class="steps rv">
+    <div class="step"><div class="big">01</div><h3>Download</h3><p>Grab the APK and open it. Android may ask you to allow installs from this browser, once.</p></div>
+    <div class="step"><div class="big">02</div><h3>Pick a name</h3><p>Make a username, add a photo, choose your colour and wallpaper.</p></div>
+    <div class="step"><div class="big">03</div><h3>Invite</h3><p>Show your QR card or send your link. They open it, and you are chatting.</p></div>
+  </div>
+</div></section>
+
+<section id="new"><div class="wrap">
+  <div class="head rv"><h2>What's new.</h2><span class="mono" id="newv">Latest build</span></div>
+  <ul class="notes rv" id="notes" style="margin:0;max-width:none"><li>Loading the latest notes...</li></ul>
+</div></section>
+
+<section id="get"><div class="wrap">
+  <div class="dl rv">
+    <span class="mono" style="color:var(--mu)">Free · No account tracking</span>
+    <h2 style="margin-top:18px">Get Hush.</h2>
+    <p>The app updates itself: when a new version is ready you will see a popup inside Hush.</p>
+    <a class="btn main mono" id="dl2" href="#get">Download APK ↗</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap mono"><span>Hush® · Built by Kunal</span><a href="#top">Back to top ↑</a></div></footer>
+
 <script>
-  // everything dynamic on this page comes from version.json, the same file the app checks for updates
-  fetch("version.json?t=" + Date.now())
-    .then(function (r) { return r.json(); })
-    .then(function (v) {
-      var dl = document.getElementById("dl");
-      if (v.apk) { dl.href = v.apk; dl.classList.remove("off"); }
-      var parts = [];
-      if (v.versionName) parts.push("Version " + v.versionName);
-      if (v.size) parts.push(v.size);
-      document.getElementById("ver").textContent = parts.join(" · ");
-      var ul = document.getElementById("notes");
-      ul.innerHTML = "";
-      (v.notes || []).forEach(function (n) {
-        var li = document.createElement("li");
-        li.textContent = n;
-        ul.appendChild(li);
-      });
-    })
-    .catch(function () {
-      document.getElementById("notes").innerHTML = "<li>Could not load the latest version.</li>";
-    });
+(function(){
+  var intro=document.getElementById("intro");
+  function end(){intro.classList.add("out");document.body.classList.remove("lock");setTimeout(function(){intro.style.display="none"},1000)}
+  var seen=false;try{seen=sessionStorage.getItem("hushIntro")==="1"}catch(e){}
+  if(seen||matchMedia("(prefers-reduced-motion:reduce)").matches){intro.style.display="none";document.body.classList.remove("lock")}
+  else{
+    try{sessionStorage.setItem("hushIntro","1")}catch(e){}
+    var bang=document.getElementById("bang"),word=document.getElementById("iword"),tag=document.getElementById("itag");
+    var t=[];function at(ms,f){t.push(setTimeout(f,ms))}
+    at(250,function(){bang.classList.add("drop")});                       // "!" falls and bounces
+    at(1230,function(){bang.classList.add("landed");bang.classList.remove("drop")});
+    at(1450,function(){bang.classList.add("flip")});                      // turns upside down: it is an "i"
+    at(2300,function(){bang.classList.add("done");word.classList.add("show")}); // stem folds, dot becomes the full stop, HUSH appears
+    at(3300,function(){tag.classList.add("show")});
+    at(4300,end);
+    intro.addEventListener("click",function(){t.forEach(clearTimeout);end()});
+  }
+})();
+(function(){
+  // ticker
+  var words=["Stories","Music notes","Voice & video calls","Vanish mode","Games","Widgets","Wallpapers","QR invite","Groups"];
+  var h="";for(var r=0;r<4;r++)words.forEach(function(w,i){h+='<span>'+w+'</span><span class="s">✳</span>'});
+  document.getElementById("tk").innerHTML=h;
+  // pointer glow + card spotlight
+  var g=document.getElementById("glow");
+  addEventListener("pointermove",function(e){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
+  document.querySelectorAll(".card").forEach(function(c){c.addEventListener("pointermove",function(e){var b=c.getBoundingClientRect();c.style.setProperty("--x",(e.clientX-b.left)+"px");c.style.setProperty("--y",(e.clientY-b.top)+"px")})});
+  // scroll reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+  // latest version from version.json (the same file the app reads)
+  fetch("version.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){
+    var apk=v.apk||"";
+    ["dl1","dl2"].forEach(function(id){if(apk)document.getElementById(id).href=apk});
+    document.getElementById("ver").textContent=v.versionName||"—";
+    if(v.size)document.getElementById("size").textContent=v.size;
+    document.getElementById("newv").textContent=v.versionName?("Build "+v.versionName):"Latest build";
+    if(v.notes&&v.notes.length){document.getElementById("notes").innerHTML=v.notes.map(function(n){return"<li>"+String(n).replace(/[<>&]/g,"")+"</li>"}).join("")}
+  }).catch(function(){
+    document.getElementById("notes").innerHTML="<li>Open Hush to see the latest changes.</li>";
+  });
+})();
 </script>
 </body>
 </html>
