@@ -24,7 +24,7 @@ body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opac
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 20%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 0%,transparent 70%);opacity:.25}
 main,header,footer{position:relative;z-index:1}
-/* intro: "!" drops, flips into "i", the stem folds away and the dot becomes the full stop of HUSH. */
+/* intro: "!" drops, flips into "i", then flips back to "!" as "Hush" appears before it: Hush! */
 #intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;
   animation:introFail .01s 7s forwards}
 #intro.out{transform:translateY(-100%);transition:transform .9s cubic-bezier(.76,0,.24,1)}
@@ -33,7 +33,7 @@ main,header,footer{position:relative;z-index:1}
 .il{display:inline-block;max-width:0;opacity:0;overflow:hidden;transform:translateY(.4em);transition:max-width .7s cubic-bezier(.2,.8,.2,1),opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .iword.show .il{max-width:1.1em;opacity:1;transform:none}
 .iword.show .il:nth-child(2){transition-delay:.08s}.iword.show .il:nth-child(3){transition-delay:.16s}.iword.show .il:nth-child(4){transition-delay:.24s}
-.bang{position:relative;width:.2em;height:.86em;margin-left:.04em;transform:translateY(-110vh);will-change:transform}
+.bang{position:relative;width:.2em;height:.86em;margin-left:.06em;margin-bottom:.02em;transform:translateY(-110vh);will-change:transform}
 .bang .st{position:absolute;left:0;top:0;width:.2em;height:.6em;border-radius:.1em;background:var(--tx);transform-origin:50% 0;transition:transform .6s cubic-bezier(.7,0,.3,1),opacity .6s}
 .bang .dt{position:absolute;left:0;bottom:0;width:.2em;height:.2em;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--hot));box-shadow:0 0 .3em rgba(176,86,255,.7)}
 .bang.drop{animation:bdrop .95s cubic-bezier(.5,0,.8,.6)}
@@ -41,7 +41,6 @@ main,header,footer{position:relative;z-index:1}
 @keyframes bdrop{0%{transform:translateY(-110vh)}60%{transform:translateY(0)}72%{transform:translateY(-.35em)}84%{transform:translateY(0)}92%{transform:translateY(-.08em)}100%{transform:translateY(0)}}
 .bang.flip{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform:rotate(180deg)}
 .bang.done{transition:transform .8s cubic-bezier(.3,1.3,.5,1);transform:rotate(360deg)}
-.bang.done .st{transform:scaleY(0);opacity:0}
 .itag{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:var(--mu);opacity:0;transition:opacity .8s}
 .itag.show{opacity:1}
 body.lock{overflow:hidden}
@@ -118,6 +117,17 @@ section{padding:110px 0 0}
 .tags span{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--mu)}
 .arrow{position:absolute;right:24px;top:24px;font-size:22px;color:var(--mu);transition:.3s}.card:hover .arrow{color:var(--tx);transform:translate(4px,-4px)}
 .card.wide{grid-column:span 2}.card.full{grid-column:1/-1;min-height:200px}
+/* screenshots gallery */
+.shots{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 4vw 40px;margin:0 -4vw;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:none;width:240px;scroll-snap-align:center;text-align:center;transition:transform .4s}
+.shot:hover{transform:translateY(-8px)}
+.shot .fr{border-radius:34px;border:1px solid #34344d;background:#0b0b13;padding:8px;box-shadow:0 30px 70px -25px rgba(124,92,255,.5)}
+.shot .im{aspect-ratio:9/19.5;border-radius:27px;overflow:hidden;background:radial-gradient(circle at 25% 15%,rgba(124,92,255,.55),transparent 50%),radial-gradient(circle at 80% 80%,rgba(255,92,200,.3),transparent 55%),#0d0b1a;display:grid;place-items:center}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot .im b{font-size:20px;letter-spacing:-.02em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.shot .cap{margin-top:16px;color:var(--mu)}
+@media(min-width:1100px){.shots{justify-content:center;overflow:visible}}
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .step{padding:36px 30px;background:var(--s);border-right:1px solid var(--line)}.step:last-child{border:0}
@@ -144,13 +154,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;borde
 </head>
 <body class="lock">
 <div id="intro" aria-hidden="true">
-  <div class="iword" id="iword"><span class="il">H</span><span class="il">U</span><span class="il">S</span><span class="il">H</span><div class="bang" id="bang"><div class="st"></div><div class="dt"></div></div></div>
+  <div class="iword" id="iword"><span class="il">H</span><span class="il">u</span><span class="il">s</span><span class="il">h</span><div class="bang" id="bang"><div class="st"></div><div class="dt"></div></div></div>
   <div class="itag mono" id="itag">Say it softly</div>
 </div>
 <div id="glow"></div>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>H</i>Hush<sup>®</sup></a>
-  <ul class="mono"><li><a href="#features">Features<b>01</b></a></li><li><a href="#how">How<b>02</b></a></li><li><a href="#new">What's new<b>03</b></a></li><li><a href="#get">Download<b>04</b></a></li></ul>
+  <ul class="mono"><li><a href="#features">Features<b>01</b></a></li><li><a href="#screens">Screens<b>02</b></a></li><li><a href="#how">How<b>03</b></a></li><li><a href="#get">Download<b>04</b></a></li></ul>
   <a class="pill mono" href="#get">Get the app ↗</a>
 </div></nav>
 
@@ -198,6 +208,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;borde
   </div>
 </div></section>
 
+<section id="screens"><div class="wrap">
+  <div class="head rv"><h2>See it before you get it.</h2><span class="mono">Screens</span></div>
+  <div class="shots rv" id="shots"></div>
+</div></section>
+
 <section id="how"><div class="wrap">
   <div class="head rv"><h2>Three taps to your person.</h2><span class="mono">How it works / 03</span></div>
   <div class="steps rv">
@@ -237,7 +252,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;borde
     at(250,function(){bang.classList.add("drop")});                       // "!" falls and bounces
     at(1230,function(){bang.classList.add("landed");bang.classList.remove("drop")});
     at(1450,function(){bang.classList.add("flip")});                      // turns upside down: it is an "i"
-    at(2300,function(){bang.classList.add("done");word.classList.add("show")}); // stem folds, dot becomes the full stop, HUSH appears
+    at(2300,function(){bang.classList.add("done");word.classList.add("show")}); // flips back to "!" while Hush appears
     at(3300,function(){tag.classList.add("show")});
     at(4300,end);
     intro.addEventListener("click",function(){t.forEach(clearTimeout);end()});
@@ -248,6 +263,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;borde
   var words=["Stories","Music notes","Voice & video calls","Vanish mode","Games","Widgets","Wallpapers","QR invite","Groups"];
   var h="";for(var r=0;r<4;r++)words.forEach(function(w,i){h+='<span>'+w+'</span><span class="s">✳</span>'});
   document.getElementById("tk").innerHTML=h;
+  // screenshots: put shots/1.jpg ... shots/8.jpg (or .png / .webp) next to this page; if none exist, nice placeholders show
+  var caps=["QR card","Wallpapers","Chats","Stories","Calls","Games","Music","Pick your part"];
+  var box=document.getElementById("shots"),found=0,pending=caps.length,slots=[];
+  function slot(i){var d=document.createElement("div");d.className="shot";d.style.display="none";
+    d.innerHTML='<div class="fr"><div class="im"><b>'+caps[i]+'</b></div></div><div class="cap mono">'+String(i+1).padStart(2,"0")+' · '+caps[i]+'</div>';box.appendChild(d);return d}
+  function probe(i,exts,d){
+    if(!exts.length){done(i,d,false);return}
+    var im=new Image();im.onload=function(){var w=d.querySelector(".im");w.innerHTML="";im.alt=caps[i]+" screen";im.loading="lazy";w.appendChild(im);d.style.display="";found++;done(i,d,true)};
+    im.onerror=function(){probe(i,exts.slice(1),d)};im.src="shots/"+(i+1)+"."+exts[0]}
+  function done(i,d,ok){pending--;if(!pending&&!found){slots.forEach(function(s){s.style.display=""})}}
+  caps.forEach(function(c,i){var d=slot(i);slots.push(d);probe(i,["jpg","png","webp"],d)});
   // pointer glow + card spotlight
   var g=document.getElementById("glow");
   addEventListener("pointermove",function(e){g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
