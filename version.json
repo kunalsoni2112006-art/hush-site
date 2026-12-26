@@ -1,11 +1,11 @@
 {
-  "versionCode": 124,
-  "versionName": "2.0.124",
-  "size": "102 MB",
+  "versionCode": 125,
+  "versionName": "2.0.125",
+  "size": "103 MB",
   "apk": "https://github.com/kunalsoni2112006-art/hush-site/releases/latest/download/hush.apk",
   "notes": [
-    "Group chats: calls, games and new info page",
-    "Faster and more reliable push notifications",
-    "New update popup"
+    "Settings is now sorted into categories",
+    "About section with website, Contact and Credits",
+    "Update popup shows what's new"
   ]
 }
