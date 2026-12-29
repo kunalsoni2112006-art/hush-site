@@ -1,9 +1,13 @@
 {
-  "versionCode": 126,
-  "versionName": "2.0.126",
+  "versionCode": 127,
+  "versionName": "2.0.127",
   "size": "103 MB",
   "apk": "https://github.com/kunalsoni2112006-art/hush-site/releases/latest/download/hush.apk",
   "notes": [
-    "Credits updated with new team members"
+    "Chat scrolls to new messages and has a jump-to-latest button",
+    "Emojis now show big without a bubble",
+    "Slimmer chat bubbles",
+    "Choose how new messages appear in Settings",
+    "Bigger tap glow"
   ]
 }
