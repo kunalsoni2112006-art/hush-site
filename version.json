@@ -1,11 +1,9 @@
 {
-  "versionCode": 125,
-  "versionName": "2.0.125",
+  "versionCode": 126,
+  "versionName": "2.0.126",
   "size": "103 MB",
   "apk": "https://github.com/kunalsoni2112006-art/hush-site/releases/latest/download/hush.apk",
   "notes": [
-    "Settings is now sorted into categories",
-    "About section with website, Contact and Credits",
-    "Update popup shows what's new"
+    "Credits updated with new team members"
   ]
 }
